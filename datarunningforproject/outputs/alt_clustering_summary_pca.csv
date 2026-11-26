@@ -1,0 +1,16 @@
+apnea_type,method,n_subjects,k_found,silhouette,largest_cluster,smallest_cluster
+apnea_hypopnea,AffinityPropagation,2610,170,0.06320411297517858,70,1
+apnea_hypopnea,MeanShift,2610,14,0.25493031173417696,2398,1
+apnea_hypopnea,"Birch (natural, threshold=0.5)",2610,2523,0.011918354860643552,6,1
+apnea,AffinityPropagation,2602,148,0.0700256581829039,58,1
+apnea,MeanShift,2602,3,0.31544613120314086,2497,47
+apnea,"Birch (natural, threshold=0.5)",2602,2559,0.005342181643987841,6,1
+hypopnea,AffinityPropagation,2610,165,0.05999400568297013,76,1
+hypopnea,MeanShift,2610,14,0.24903385526014835,2405,1
+hypopnea,"Birch (natural, threshold=0.5)",2610,2568,0.0073761365816109505,4,1
+obstructive_apnea,AffinityPropagation,2599,157,0.06803028225015884,73,1
+obstructive_apnea,MeanShift,2599,3,0.2950692091485927,2543,18
+obstructive_apnea,"Birch (natural, threshold=0.5)",2599,2559,0.00676247002070503,8,1
+central_apnea,AffinityPropagation,2355,129,0.08906753492096393,72,1
+central_apnea,MeanShift,2355,3,0.4644308126774759,2163,73
+central_apnea,"Birch (natural, threshold=0.5)",2355,2230,0.015896407338850158,5,1

@@ -1,0 +1,15 @@
+{
+  "outcome": "central_apnea",
+  "n_subjects": 2355,
+  "n_outlier_removed": 0,
+  "n_predictors": 21,
+  "n_features": 39,
+  "min_pair_n": 2242,
+  "pct_all_pairs_weak": 80,
+  "pct_predictor_pairs_weak": 63,
+  "r_AHI_AHI_NREM": 0.9,
+  "r_CAI_CAI_NREM": 0.91,
+  "r_AHI_AHI_REM": 0.35,
+  "r_CAI_CAI_REM": 0.43,
+  "r_NREM_REM": -1.0
+}

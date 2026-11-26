@@ -1,0 +1,11 @@
+apnea_type,method,k,silhouette,sizes
+apnea_hypopnea,AffinityPropagation (tuned),,,
+apnea_hypopnea,Birch (tuned),,,
+apnea,AffinityPropagation (tuned),,,
+apnea,Birch (tuned),3.0,0.17754348248801913,"[1909, 379, 314]"
+hypopnea,AffinityPropagation (tuned),,,
+hypopnea,Birch (tuned),,,
+obstructive_apnea,AffinityPropagation (tuned),,,
+obstructive_apnea,Birch (tuned),,,
+central_apnea,AffinityPropagation (tuned),,,
+central_apnea,Birch (tuned),6.0,0.33984278352189357,"[2033, 200, 54, 52, 9, 7]"

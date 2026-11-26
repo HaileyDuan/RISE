@@ -1,0 +1,3 @@
+"apnea_type","outcome","n_groups","statistic","df","p_value"
+"obstructive_apnea","CVD",8,5.90468633239787,7,0.550921801112881
+"obstructive_apnea","death",8,4.91041572624425,7,0.670894755337869

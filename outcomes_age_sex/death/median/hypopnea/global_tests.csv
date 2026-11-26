@@ -1,0 +1,2 @@
+"apnea_type","outcome","split","n","n_event","n_competing","n_groups","gray_stat","gray_df","gray_p","adj_wald_stat","adj_wald_df","adj_wald_p","note"
+"hypopnea","death","median",2018,70,602,8,4.40459262016721,7,0.732173376943904,4.47934176849348,7,0.723203425543798,NA

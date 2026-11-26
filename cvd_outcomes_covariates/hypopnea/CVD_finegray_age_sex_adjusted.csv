@@ -1,0 +1,19 @@
+"apnea_type","pc","contrast","model","n","n_cvd","n_death","shr","conf.low","conf.high","p_value","note"
+"hypopnea","PC1","per SD of PC score","unadjusted, all subjects",2018,602,70,0.841792001689896,0.775440261525041,0.913821230684446,3.9e-05,NA
+"hypopnea","PC1","per SD of PC score","unadjusted, demographics subset",2018,602,70,0.841792001689896,0.775440261525041,0.913821230684446,3.9e-05,NA
+"hypopnea","PC1","per SD of PC score","adjusted for age + sex, demographics subset",2018,602,70,0.994174754113102,0.907686292322391,1.08890422833971,0.9,NA
+"hypopnea","PC1","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1614,483,59,0.6968545637795,0.582169231382914,0.834132511446514,8.3e-05,NA
+"hypopnea","PC1","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1614,483,59,0.6968545637795,0.582169231382914,0.834132511446514,8.3e-05,NA
+"hypopnea","PC1","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1614,483,59,0.943631632060927,0.778547889831329,1.14371982591704,0.55,NA
+"hypopnea","PC2","per SD of PC score","unadjusted, all subjects",2018,602,70,0.987091133595208,0.912179307234184,1.06815501984647,0.75,NA
+"hypopnea","PC2","per SD of PC score","unadjusted, demographics subset",2018,602,70,0.987091133595208,0.912179307234184,1.06815501984647,0.75,NA
+"hypopnea","PC2","per SD of PC score","adjusted for age + sex, demographics subset",2018,602,70,0.99362586487228,0.914858499729663,1.07917493211784,0.88,NA
+"hypopnea","PC2","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1622,482,61,0.98673726350423,0.825154313217994,1.17996162849917,0.88,NA
+"hypopnea","PC2","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1622,482,61,0.98673726350423,0.825154313217994,1.17996162849917,0.88,NA
+"hypopnea","PC2","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1622,482,61,1.00551312669008,0.83835050566059,1.20600708309871,0.95,NA
+"hypopnea","PC3","per SD of PC score","unadjusted, all subjects",2018,602,70,1.00085733391922,0.920752486576618,1.08793124912894,0.98,NA
+"hypopnea","PC3","per SD of PC score","unadjusted, demographics subset",2018,602,70,1.00085733391922,0.920752486576618,1.08793124912894,0.98,NA
+"hypopnea","PC3","per SD of PC score","adjusted for age + sex, demographics subset",2018,602,70,0.958030221022959,0.879395457905322,1.04369643502538,0.33,NA
+"hypopnea","PC3","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1613,492,54,1.02665344795967,0.860004591296984,1.22559497108952,0.77,NA
+"hypopnea","PC3","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1613,492,54,1.02665344795967,0.860004591296984,1.22559497108952,0.77,NA
+"hypopnea","PC3","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1613,492,54,0.970820890078611,0.810943255615783,1.16221843401035,0.75,NA

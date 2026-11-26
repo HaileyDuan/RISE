@@ -1,0 +1,3 @@
+"apnea_type","outcome","n_groups","statistic","df","p_value"
+"central_apnea","CVD",8,13.9167798546729,7,0.0526814562350378
+"central_apnea","death",8,10.423365795634,7,0.165823935591891

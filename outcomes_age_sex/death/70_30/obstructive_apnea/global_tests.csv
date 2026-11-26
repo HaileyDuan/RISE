@@ -1,0 +1,2 @@
+"apnea_type","outcome","split","n","n_event","n_competing","n_groups","gray_stat","gray_df","gray_p","adj_wald_stat","adj_wald_df","adj_wald_p","note"
+"obstructive_apnea","death","70_30",521,19,158,8,5.2383355797783,7,0.6309032699716,NA,NA,NA,"not estimable: zero events in 8"

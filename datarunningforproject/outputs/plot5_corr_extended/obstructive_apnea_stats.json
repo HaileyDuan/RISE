@@ -1,0 +1,15 @@
+{
+  "outcome": "obstructive_apnea",
+  "n_subjects": 2599,
+  "n_outlier_removed": 1,
+  "n_predictors": 21,
+  "n_features": 39,
+  "min_pair_n": 2462,
+  "pct_all_pairs_weak": 91,
+  "pct_predictor_pairs_weak": 89,
+  "r_AHI_AHI_NREM": 0.9,
+  "r_CAI_CAI_NREM": 0.92,
+  "r_AHI_AHI_REM": 0.35,
+  "r_CAI_CAI_REM": 0.51,
+  "r_NREM_REM": -1.0
+}

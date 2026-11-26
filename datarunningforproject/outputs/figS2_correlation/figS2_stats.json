@@ -1,0 +1,59 @@
+{
+  "hypopnea": {
+    "n": 2610,
+    "outliers_removed": 1,
+    "min_pair_n": 2473,
+    "pct_predictor_pairs_weak": 96,
+    "NREM_REM": -1.0,
+    "AHI_AHI_NREM": 0.91,
+    "CAI_CAI_NREM": 0.92,
+    "AHI_AHI_REM": 0.35,
+    "CAI_CAI_REM": 0.51,
+    "SleepDepth_CAI": -0.17,
+    "hist_short_long": {
+      "hypopnea": 0.93,
+      "obstructive_apnea": 0.87,
+      "central_apnea": 0.88,
+      "arousal": 0.82,
+      "spindle": 0.91
+    }
+  },
+  "obstructive_apnea": {
+    "n": 2599,
+    "outliers_removed": 1,
+    "min_pair_n": 2462,
+    "pct_predictor_pairs_weak": 89,
+    "NREM_REM": -1.0,
+    "AHI_AHI_NREM": 0.9,
+    "CAI_CAI_NREM": 0.92,
+    "AHI_AHI_REM": 0.35,
+    "CAI_CAI_REM": 0.51,
+    "SleepDepth_CAI": 0.22,
+    "hist_short_long": {
+      "hypopnea": 0.86,
+      "obstructive_apnea": 0.93,
+      "central_apnea": 0.92,
+      "arousal": 0.7,
+      "spindle": 0.88
+    }
+  },
+  "central_apnea": {
+    "n": 2355,
+    "outliers_removed": 0,
+    "min_pair_n": 2242,
+    "pct_predictor_pairs_weak": 63,
+    "NREM_REM": -1.0,
+    "AHI_AHI_NREM": 0.9,
+    "CAI_CAI_NREM": 0.91,
+    "AHI_AHI_REM": 0.35,
+    "CAI_CAI_REM": 0.43,
+    "SleepDepth_CAI": 0.81,
+    "hist_short_long": {
+      "hypopnea": 0.91,
+      "obstructive_apnea": 0.91,
+      "central_apnea": 0.96,
+      "arousal": 0.76,
+      "spindle": 0.87
+    }
+  }
+}

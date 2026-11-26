@@ -1,0 +1,11 @@
+apnea_type,group,n_subjects,n_raw_cols,n_pca_components,pca_variance_explained,k_found,silhouette,sizes
+apnea_hypopnea,"physio_state (sleep stage, position, time, depth, HR/HRV, SpO2)",2610,11,9,0.9423712468794024,7,0.2617535752080444,"[2375, 62, 48, 45, 40, 27, 13]"
+apnea_hypopnea,"history (apnea, arousal, hypopnea, spindle -- PLM unavailable)",2610,10,5,0.9650341755755185,7,0.31635887428522086,"[2336, 92, 68, 61, 26, 16, 11]"
+apnea,"physio_state (sleep stage, position, time, depth, HR/HRV, SpO2)",2602,11,8,0.9014223265805533,3,0.28255006626392415,"[2546, 39, 17]"
+apnea,"history (apnea, arousal, hypopnea, spindle -- PLM unavailable)",2602,10,5,0.9470232382310966,1,,[2602]
+hypopnea,"physio_state (sleep stage, position, time, depth, HR/HRV, SpO2)",2610,11,9,0.9417363465103463,11,0.2665292982940537,"[2381, 70, 44, 34, 27, 18, 17, 12, 5, 1, 1]"
+hypopnea,"history (apnea, arousal, hypopnea, spindle -- PLM unavailable)",2610,10,5,0.9544682436212637,4,0.36315895718889935,"[2370, 99, 89, 52]"
+obstructive_apnea,"physio_state (sleep stage, position, time, depth, HR/HRV, SpO2)",2599,11,8,0.9096489796647285,4,0.3606332001176258,"[2306, 203, 55, 35]"
+obstructive_apnea,"history (apnea, arousal, hypopnea, spindle -- PLM unavailable)",2599,10,5,0.9447972276737361,4,0.3545925849889979,"[2399, 77, 72, 51]"
+central_apnea,"physio_state (sleep stage, position, time, depth, HR/HRV, SpO2)",2355,11,6,0.9070112410802255,2,0.710562263612298,"[2261, 94]"
+central_apnea,"history (apnea, arousal, hypopnea, spindle -- PLM unavailable)",2355,10,5,0.953851753416422,5,0.3332120472068985,"[2136, 92, 60, 56, 11]"

@@ -1,0 +1,3 @@
+"apnea_type","outcome","n_groups","statistic","df","p_value"
+"hypopnea","CVD",8,15.9494661921335,7,0.0255820761922517
+"hypopnea","death",8,5.49373457050599,7,0.59993970768885

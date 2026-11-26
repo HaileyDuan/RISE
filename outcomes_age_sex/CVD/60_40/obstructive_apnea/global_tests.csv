@@ -1,0 +1,2 @@
+"apnea_type","outcome","split","n","n_event","n_competing","n_groups","gray_stat","gray_df","gray_p","adj_wald_stat","adj_wald_df","adj_wald_p","note"
+"obstructive_apnea","CVD","60_40",1109,334,39,8,7.78033540329938,7,0.35236180236408,5.82329029945987,7,0.560527917335333,NA

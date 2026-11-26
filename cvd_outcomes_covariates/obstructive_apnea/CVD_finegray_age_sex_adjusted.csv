@@ -1,0 +1,19 @@
+"apnea_type","pc","contrast","model","n","n_cvd","n_death","shr","conf.low","conf.high","p_value","note"
+"obstructive_apnea","PC1","per SD of PC score","unadjusted, all subjects",2145,640,72,0.987104024445314,0.917922301351566,1.06149981718654,0.73,NA
+"obstructive_apnea","PC1","per SD of PC score","unadjusted, demographics subset",2145,640,72,0.987104024445314,0.917922301351566,1.06149981718654,0.73,NA
+"obstructive_apnea","PC1","per SD of PC score","adjusted for age + sex, demographics subset",2145,640,72,0.918056082848577,0.846184335404588,0.996032348970737,0.04,NA
+"obstructive_apnea","PC1","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1719,507,57,1.06657910281593,0.895966638476324,1.26968006810857,0.47,NA
+"obstructive_apnea","PC1","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1719,507,57,1.06657910281593,0.895966638476324,1.26968006810857,0.47,NA
+"obstructive_apnea","PC1","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1719,507,57,0.915368954269959,0.766548763252584,1.09308156585621,0.33,NA
+"obstructive_apnea","PC2","per SD of PC score","unadjusted, all subjects",2145,640,72,0.924951654609005,0.854852120178412,1.00079948703336,0.052,NA
+"obstructive_apnea","PC2","per SD of PC score","unadjusted, demographics subset",2145,640,72,0.924951654609005,0.854852120178412,1.00079948703336,0.052,NA
+"obstructive_apnea","PC2","per SD of PC score","adjusted for age + sex, demographics subset",2145,640,72,1.06916343848088,0.986665871536246,1.15855883046245,0.1,NA
+"obstructive_apnea","PC2","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1706,501,59,0.805918337344311,0.676484598264808,0.960117005078616,0.016,NA
+"obstructive_apnea","PC2","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1706,501,59,0.805918337344311,0.676484598264808,0.960117005078616,0.016,NA
+"obstructive_apnea","PC2","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1706,501,59,1.08151588502219,0.901942481743259,1.29684168694947,0.4,NA
+"obstructive_apnea","PC3","per SD of PC score","unadjusted, all subjects",2145,640,72,0.99964606526707,0.92528735789504,1.07998044853574,0.99,NA
+"obstructive_apnea","PC3","per SD of PC score","unadjusted, demographics subset",2145,640,72,0.99964606526707,0.92528735789504,1.07998044853574,0.99,NA
+"obstructive_apnea","PC3","per SD of PC score","adjusted for age + sex, demographics subset",2145,640,72,1.03641288486055,0.955050796721751,1.12470632095385,0.39,NA
+"obstructive_apnea","PC3","high (> 60th pct) vs low (< 40th pct)","unadjusted, all subjects",1712,520,63,0.998379954956768,0.840851109111209,1.18542096651697,0.99,NA
+"obstructive_apnea","PC3","high (> 60th pct) vs low (< 40th pct)","unadjusted, demographics subset",1712,520,63,0.998379954956768,0.840851109111209,1.18542096651697,0.99,NA
+"obstructive_apnea","PC3","high (> 60th pct) vs low (< 40th pct)","adjusted for age + sex, demographics subset",1712,520,63,1.02989622694554,0.864799227569956,1.22651154679814,0.74,NA

@@ -1,0 +1,2 @@
+"apnea_type","outcome","split","n","n_event","n_competing","n_groups","gray_stat","gray_df","gray_p","adj_wald_stat","adj_wald_df","adj_wald_p","note"
+"central_apnea","death","70_30",425,19,122,8,8.85680951045695,7,0.263100735590642,NA,NA,NA,"not estimable: zero events in 1, 4"
