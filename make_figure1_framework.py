@@ -107,8 +107,8 @@ def arrow(y1, y2):
 
 box(0.62, 0.38, "Predictors (computed causally, per 0.1-s bin)", [
     ("Context", "Sleep stage · body position · time of night\n· REM × supine"),
-    ("Physiology", "SO power · heart rate · HRV (SDNN) · SpO₂"),
-    ("Event history", "Obstructive apnea · central apnea · hypopnea\n· arousal · spindle · limb movement\n(exponential decay, short and long window)"),
+    ("Physiology", "Sleep depth (CAISR P(N3)) · heart rate · HRV (SDNN) · SpO₂"),
+    ("Event history", "Obstructive apnea · central apnea · hypopnea\n· arousal · spindle\n(each with a short and a long window)"),
 ], "#f4f3f0")
 arrow(0.615, 0.555)
 box(0.37, 0.18, "Poisson GLM, fit per subject (ridge penalty)", [

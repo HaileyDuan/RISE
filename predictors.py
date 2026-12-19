@@ -84,7 +84,7 @@ def _hold_last_value(annot, times, etype, colname):
 
 def feat_sleep_depth(annot, times):
     """Continuous 'sleep depth' predictor: CAISR's per-epoch P(N3) (column
-    caisr_prob_n3), held from one scored epoch until the next. Bins with no scored
+    caisr_prob_n3, renamed stage_prob_n3 when the annotations are loaded), held from one scored epoch until the next. Bins with no scored
     probability yet (e.g. before enough EEG has accumulated at the start of the
     recording) are left NaN rather than imputed."""
     return _hold_last_value(annot, times, "stage_prob_n3", "SleepDepth")

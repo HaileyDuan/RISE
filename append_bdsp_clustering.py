@@ -7,8 +7,8 @@ html = open(html_path, encoding="utf-8").read()
 N = 248
 SIZES = {1: 90, 2: 158}
 PROFILE = {
-    1: [("Arousal hist. (long)", 14.2), ("SO power", 13.5), ("Hypopnea hist. (long)", 11.7)],
-    2: [("Hypopnea hist. (long)", 25.3), ("Arousal hist. (long)", 19.2), ("SO power", 19.0)],
+    1: [("Arousal hist. (long)", 14.2), ("Sleep depth (CAISR P(N3))", 13.5), ("Hypopnea hist. (long)", 11.7)],
+    2: [("Hypopnea hist. (long)", 25.3), ("Arousal hist. (long)", 19.2), ("Sleep depth (CAISR P(N3))", 19.0)],
 }
 PAIRS = [
     ("Hypopnea hist. (short) ↔ Hypopnea hist. (long)", "+0.96", "pos"),
@@ -18,7 +18,7 @@ PAIRS = [
     ("Spindle hist. (short) ↔ Spindle hist. (long)", "+0.84", "pos"),
     ("Arousal hist. (short) ↔ Arousal hist. (long)", "+0.83", "pos"),
     ("TotalSleepTimeInHours ↔ SleepEfficiency", "+0.74", "pos"),
-    ("N3 ↔ SO power", "+0.71", "pos"),
+    ("N3 ↔ Sleep depth (CAISR P(N3))", "+0.71", "pos"),
 ]
 PALETTE = ["#2a78d6", "#eb6834", "#3f8a5b", "#b6791f", "#7a6ba8", "#c3c2b7"]
 

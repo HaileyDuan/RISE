@@ -43,7 +43,7 @@ FULL_STEP = ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2+"
 PREDICTOR_LABELS = {
     "N1_add": "N1", "N2_add": "N2", "N3_add": "N3", "R_add": "R",
     "Supine_add": "Supine", "TimeOfDayRadian_add": "Time of night",
-    "SleepDepth_add": "SO power", "HeartRate_add": "Heart rate", "HRV_SDNN_add": "HRV (SDNN)",
+    "SleepDepth_add": "Sleep depth (CAISR P(N3))", "HeartRate_add": "Heart rate", "HRV_SDNN_add": "HRV (SDNN)",
     "SpO2_add": "SpO2",
     "Hist_obstructive_apnea_short_add": "Obst. apnea hist. (short)",
     "Hist_obstructive_apnea_long_add":  "Obst. apnea hist. (long)",

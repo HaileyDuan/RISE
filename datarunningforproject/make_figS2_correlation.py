@@ -5,7 +5,7 @@ Paper version of Figure S2 (correlation matrices). Same computation as
 corr_matrix_with_nrem_spindle.py (Spearman, spectral biclustering reorder,
 same features, same random_state), but with:
   - no embedded title (the caption carries it); panel letters A/B/C instead
-  - readable labels (Sleep efficiency, WASO, ...; "R" -> "REM"; SO power -> "Sleep depth")
+  - readable labels (Sleep efficiency, WASO, ...; "R" -> "REM"; SleepDepth -> "Sleep depth (CAISR P(N3))")
   - no "strongest pairs" side panel
 
 Usage:  ../.venv/bin/python make_figS2_correlation.py
@@ -37,7 +37,7 @@ LABEL = {
     # add-one predictors
     "N1": "N1", "N2": "N2", "N3": "N3", "R": "REM", "Supine": "Supine",
     "RxSupine": "REM × supine", "TimeOfDayRadian": "Time of night",
-    "SleepDepth": "Sleep depth", "HeartRate": "Heart rate", "HRV_SDNN": "HRV (SDNN)",
+    "SleepDepth": "Sleep depth (CAISR P(N3))", "HeartRate": "Heart rate", "HRV_SDNN": "HRV (SDNN)",
     "SpO2": "SpO2",
     "Hist_obstructive_apnea_short": "Obst. apnea hist. (short)",
     "Hist_obstructive_apnea_long": "Obst. apnea hist. (long)",
@@ -83,7 +83,7 @@ for letter, outcome, title in PANELS:
     ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=90, fontsize=7.5)
     ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=7.5)
     ax.tick_params(length=2)
-    ax.set_title(f"{letter}   {title} (n = {len(feat):,})", loc="left", fontsize=12, fontweight="bold")
+    ax.set_title(f"{title} (n = {len(feat):,})", loc="left", fontsize=12, fontweight="bold")
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
     cb.set_label("Spearman r", fontsize=10)
     fig.tight_layout()

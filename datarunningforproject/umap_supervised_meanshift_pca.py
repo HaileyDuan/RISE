@@ -54,7 +54,7 @@ BDSP_PALETTE = ["#2a78d6", "#eb6834", "#3f8a5b", "#b6791f", "#7a6ba8", "#c3c2b7"
 PRETTY_NAME = {
     "N1": "N1", "N2": "N2", "N3": "N3", "R": "R",
     "Supine": "Supine", "RxSupine": "REM × supine",
-    "TimeOfDayRadian": "Time of night", "SleepDepth": "SO power",
+    "TimeOfDayRadian": "Time of night", "SleepDepth": "Sleep depth (CAISR P(N3))",
     "HeartRate": "Heart rate", "HRV_SDNN": "HRV (SDNN)", "SpO2": "SpO2",
     "Hist_obstructive_apnea_short": "Obst. apnea hist. (short)",
     "Hist_obstructive_apnea_long": "Obst. apnea hist. (long)",

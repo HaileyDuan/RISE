@@ -24,7 +24,7 @@ wrap <- function(s, w = 26) paste(strwrap(s, w), collapse = "\n")
 draw <- function(type, title = TRUE) {
   pcs <- nm[nm$apnea_type == type, ]
   pn <- setNames(sprintf("%s: %s", pcs$pc, pcs$name), pcs$pc)
-  pn <- gsub("[Dd]eep sleep|[Ss]leep depth", "SO power", pn)  # label per Dr. Sun
+  pn <- gsub("[Dd]eep sleep|[Ss]leep depth( \\(CAISR P\\(N3\\)\\))?", "Sleep depth (CAISR P(N3))", pn)  # SleepDepth = CAISR P(N3), not SO power
   d <- read.csv(file.path(dir0, "outcomes_age_sex", "CVD", "median", type, "octant_assignments.csv"))
   d <- d[!is.na(d$group), ]
   cnt <- tabulate(d$group, 8); pct <- round(100 * cnt / sum(cnt))

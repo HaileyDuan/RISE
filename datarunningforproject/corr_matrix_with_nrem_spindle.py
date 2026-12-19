@@ -61,7 +61,7 @@ def run(OUTCOME):
     X = X.rename(columns=lambda c: {
         "N1": "N1", "N2": "N2", "N3": "N3", "R": "R", "Supine": "Supine",
         "RxSupine": "REM × supine", "TimeOfDayRadian": "Time of night",
-        "SleepDepth": "SO power", "HeartRate": "Heart rate", "HRV_SDNN": "HRV (SDNN)",
+        "SleepDepth": "Sleep depth (CAISR P(N3))", "HeartRate": "Heart rate", "HRV_SDNN": "HRV (SDNN)",
         "SpO2": "SpO2", "Hist_obstructive_apnea_short": "Obst. apnea hist. (short)",
         "Hist_obstructive_apnea_long": "Obst. apnea hist. (long)",
         "Hist_central_apnea_short": "Central apnea hist. (short)",

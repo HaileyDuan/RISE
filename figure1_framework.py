@@ -50,7 +50,7 @@ ax_pred.text(0, 1.0, "Predictors :", fontsize=14, fontweight="bold", va="top")
 predictors = [
     "Apnea history (short & long)",
     "Stages (5 stages)",
-    "Slow oscillation power",
+    "Sleep depth (CAISR P(N3))",
     "Chin EMG",
     "Heart rate",
     "Heart rate variability",

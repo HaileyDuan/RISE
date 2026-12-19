@@ -30,7 +30,7 @@ INK    <- "#52514e"
 PREDICTORS <- c(
   N1 = "Stage N1", N2 = "Stage N2", N3 = "Stage N3", R = "Stage REM",
   Supine = "Supine", RxSupine = "REM × supine", TimeOfDayRadian = "Time of night",
-  SleepDepth = "Sleep depth", HeartRate = "Heart rate", HRV_SDNN = "HRV (SDNN)", SpO2 = "SpO2",
+  SleepDepth = "Sleep depth (CAISR P(N3))", HeartRate = "Heart rate", HRV_SDNN = "HRV (SDNN)", SpO2 = "SpO2",
   Hist_obstructive_apnea_short = "Obstr. apnea hist. (short)", Hist_obstructive_apnea_long = "Obstr. apnea hist. (long)",
   Hist_central_apnea_short = "Central apnea hist. (short)", Hist_central_apnea_long = "Central apnea hist. (long)",
   Hist_hypopnea_short = "Hypopnea hist. (short)", Hist_hypopnea_long = "Hypopnea hist. (long)",
@@ -47,7 +47,7 @@ d <- bind_rows(lapply(names(APNEA_TYPES), function(t) {
   bind_rows(lapply(paste0("PC", 1:3), function(pc) {
     nm <- names_tbl$name[names_tbl$apnea_type == t & names_tbl$pc == pc]
     data.frame(apnea_type = t, pc = pc, predictor = l$predictor, loading = l[[pc]],
-               panel = sprintf("%s · %s (%.1f%%)\n%s", APNEA_TYPES[[t]], pc, 100 * ve[[pc]], nm))
+               panel = sprintf("%s · %s (%.1f%%)\n%s", APNEA_TYPES[[t]], pc, 100 * ve[[pc]], paste(strwrap(nm, 42), collapse = "\n")))
   }))
 }))
 missing <- setdiff(unique(d$predictor), names(PREDICTORS))

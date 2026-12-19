@@ -2,9 +2,9 @@
 # make_figure4_pc_loadings.R (Figure 4 version of make_pc_loadings_figure.R: panel letters, no embedded title)
 # =========================
 # PC1-PC3 loadings per apnea type as horizontal bar plots (replaces the PC table in the
-# paper). One panel per apnea type x PC; predictors in the same order in every panel.
-# The three largest |loadings| -- the ones the PC is named from (pc_names.csv) -- are
-# drawn in the accent colour and labelled; the rest are grey.
+# paper). One panel per apnea type x PC. All bars share one colour (no top-3 highlight);
+# within each panel predictors are sorted by loading, most positive at the top to most
+# negative at the bottom, so each panel has its own predictor order.
 #
 # Reads cvd_outcomes/<type>/pca_loadings.csv and pc_names.csv;
 # writes figures_deviance/fig4_pc_loadings.{png,pdf}.
@@ -30,7 +30,7 @@ INK    <- "#52514e"
 PREDICTORS <- c(
   N1 = "Stage N1", N2 = "Stage N2", N3 = "Stage N3", R = "Stage REM",
   Supine = "Supine", RxSupine = "REM × supine", TimeOfDayRadian = "Time of night",
-  SleepDepth = "Sleep depth", HeartRate = "Heart rate", HRV_SDNN = "HRV (SDNN)", SpO2 = "SpO2",
+  SleepDepth = "Sleep depth (CAISR P(N3))", HeartRate = "Heart rate", HRV_SDNN = "HRV (SDNN)", SpO2 = "SpO2",
   Hist_obstructive_apnea_short = "Obstr. apnea hist. (short)", Hist_obstructive_apnea_long = "Obstr. apnea hist. (long)",
   Hist_central_apnea_short = "Central apnea hist. (short)", Hist_central_apnea_long = "Central apnea hist. (long)",
   Hist_hypopnea_short = "Hypopnea hist. (short)", Hist_hypopnea_long = "Hypopnea hist. (long)",
@@ -47,30 +47,29 @@ d <- bind_rows(lapply(names(APNEA_TYPES), function(t) {
   bind_rows(lapply(paste0("PC", 1:3), function(pc) {
     nm <- names_tbl$name[names_tbl$apnea_type == t & names_tbl$pc == pc]
     data.frame(apnea_type = t, pc = pc, predictor = l$predictor, loading = l[[pc]],
-               panel = sprintf("%s · %s (%.1f%%)\n%s", APNEA_TYPES[[t]], pc, 100 * ve[[pc]], nm))
+               panel = sprintf("%s · %s (%.1f%%)\n%s", APNEA_TYPES[[t]], pc, 100 * ve[[pc]], paste(strwrap(nm, 34), collapse = "\n")))
   }))
 }))
 missing <- setdiff(unique(d$predictor), names(PREDICTORS))
 if (length(missing)) stop("no display label for: ", paste(missing, collapse = ", "))
 
 d <- d |>
-  group_by(apnea_type, pc) |>
-  mutate(top3 = rank(-abs(loading), ties.method = "first") <= 3) |>
-  ungroup() |>
   mutate(panel = paste0(letters[match(panel, unique(panel))], ". ", panel),
-         label = factor(PREDICTORS[predictor], levels = rev(PREDICTORS)),
-         panel = factor(panel, levels = unique(panel)))
+         panel = factor(panel, levels = unique(panel)),
+         # one y key per panel so each panel can have its own sort order
+         ykey = paste(panel, predictor, sep = "___"))
+# ggplot draws the first factor level at the bottom, so order keys by ascending loading
+# (most negative at the bottom, most positive at the top) within each panel
+d$ykey <- factor(d$ykey, levels = d$ykey[order(d$panel, d$loading)])
+strip_key <- function(k) unname(PREDICTORS[sub(".*___", "", k)])
 
 lim <- ceiling(max(abs(d$loading)) * 10) / 10
 
-p <- ggplot(d, aes(x = loading, y = label, fill = top3)) +
+p <- ggplot(d, aes(x = loading, y = ykey)) +
   geom_vline(xintercept = 0, colour = INK, linewidth = 0.4) +
-  geom_col(width = 0.72) +
-  geom_text(data = filter(d, top3), aes(label = sprintf("%+.2f", loading),
-                                         hjust = ifelse(loading > 0, -0.15, 1.15)),
-            size = 2.6, colour = INK) +
-  facet_wrap(~ panel, ncol = 3) +
-  scale_fill_manual(values = c(`TRUE` = ACCENT, `FALSE` = MUTED), guide = "none") +
+  geom_col(width = 0.72, fill = ACCENT) +
+  facet_wrap(~ panel, ncol = 3, scales = "free_y") +
+  scale_y_discrete(labels = strip_key) +
   scale_x_continuous(limits = c(-lim - 0.12, lim + 0.12), breaks = round(seq(-lim, lim, by = 0.2), 1), labels = function(x) sprintf("%.1f", x)) +
   labs(x = "Loading", y = NULL) +
   theme_minimal(base_size = 9) +
@@ -87,6 +86,6 @@ p <- ggplot(d, aes(x = loading, y = label, fill = top3)) +
         plot.background = element_rect(fill = "white", colour = NA))
 
 if (!dir.exists(OUT_DIR)) dir.create(OUT_DIR, recursive = TRUE)
-ggsave(file.path(OUT_DIR, "fig4_pc_loadings.png"), p, width = 10, height = 11, dpi = 300, bg = "white")
-ggsave(file.path(OUT_DIR, "fig4_pc_loadings.pdf"), p, width = 10, height = 11, bg = "white")
+ggsave(file.path(OUT_DIR, "fig4_pc_loadings.png"), p, width = 13, height = 12, dpi = 300, bg = "white")
+ggsave(file.path(OUT_DIR, "fig4_pc_loadings.pdf"), p, width = 13, height = 12, bg = "white")
 cat("wrote", file.path(OUT_DIR, "fig4_pc_loadings.{png,pdf}"), "\n")

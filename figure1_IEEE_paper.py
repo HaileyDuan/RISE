@@ -18,7 +18,7 @@ predictors = [
     # Brain Group
     ("stage_3", 1.8, "Brain", "brain.png"),
     ("stage_5", 2.6, "Brain", "brain.png"),
-    ("SO_power", 3.2, "Brain", "brain.png"),
+    ("Sleep depth (CAISR P(N3))", 3.2, "Brain", "brain.png"),
     ("arousal_history", 7.8, "Brain", "brain.png"),
     
     # Heart Group

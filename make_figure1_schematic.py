@@ -4,8 +4,10 @@ Figure 1 in the layout of the original concept slide: event train, predictor lis
 arrow to event onset, contribution pie, and an illustrative event-probability trace.
 Pie = median cumulative deviance-explained increments for obstructive apnea (Fig. 2 order),
 as a share of the full model (median 30.4%), from deviance_results_n3072.csv:
-  stage+position+time+SO power 7.48, HR+HRV 6.43, SpO2 1.69, apnea hist 11.21,
-  arousal hist 3.11, PLM+spindle hist 0.51  (sum 30.43)
+  stage+position+time+sleep depth (CAISR P(N3)) 7.48, HR+HRV 6.43, SpO2 1.69, apnea hist 11.21,
+  arousal hist 3.11, spindle hist 0.51  (sum 30.43)
+(Limb-movement history was not a predictor: Hist_plm_* are empty for every subject,
+ so the history_plm step adds 0 and the 0.51 increment is spindle history alone.)
 Usage: .venv/bin/python make_figure1_schematic.py
 Writes figures_deviance/fig1_schematic.{png,pdf}
 """
@@ -31,9 +33,9 @@ ax.vlines(ev, 6.75, 6.98, color="#2b3a9e", lw=2)
 
 # ---- predictor list ----
 preds = ["Sleep stage (5 stages)", "Body position (supine)", "Time of night",
-         "Slow oscillation (SO) power", "Heart rate", "Heart rate variability", "SpO$_2$",
+         "Sleep depth (CAISR P(N3))", "Heart rate", "Heart rate variability", "SpO$_2$",
          "Apnea history (obstructive, central,\nhypopnea; short & long)",
-         "Arousal history", "Spindle history", "Limb movement history", "REM × supine"]
+         "Arousal history (short & long)", "Spindle history (short & long)", "REM × supine"]
 ax.text(0.05, 4.65, "Predictors:", fontsize=15, va="center", color=INK)
 y = 6.5
 for p in preds:
@@ -47,8 +49,8 @@ ax.add_patch(FancyArrow(4.55, 4.65, 0.55, 0, width=0.32, head_width=0.62, head_l
 ax.text(5.55, 4.65, "Respiratory\nevent onset", fontsize=15, va="center", color=INK, linespacing=1.1)
 
 # ---- contribution pie (obstructive apnea, real values) ----
-labels = ["Sleep stage, position,\ntime & SO power", "Heart rate & HRV", "SpO$_2$",
-          "Apnea history", "Arousal history", "Spindle & limb-\nmovement history"]
+labels = ["Sleep stage, position, time\n& sleep depth (CAISR P(N3))", "Heart rate & HRV", "SpO$_2$",
+          "Apnea history", "Arousal history", "Spindle history"]
 vals = np.array([7.48, 6.43, 1.69, 11.21, 3.11, 0.51])
 cols = ["#5b9bd5", "#c0504d", "#8064a2", "#3b5f7f", "#d4824a", "#4a7a3a"]
 pax = fig.add_axes([0.66, 0.42, 0.30, 0.36])
@@ -60,11 +62,13 @@ fig.text(0.81, 0.83, "Contribution to deviance explained\n(obstructive apnea)", 
          fontsize=13, color=INK, linespacing=1.1)
 ly = 0.37
 for lab, p, c in zip(labels, pct, cols):
-    lab1 = lab.replace("\n", " ").replace("limb- ", "limb-")
+    lab1 = lab.replace("limb- ", "limb-")  # keep "\n": the sleep-depth label needs two lines
+    nlines = lab1.count("\n") + 1
+    ly -= 0.0105 * (nlines - 1)  # centre a two-line entry on its swatch
     fig.patches.append(plt.Rectangle((0.665, ly - 0.008), 0.016, 0.022, transform=fig.transFigure, color=c))
-    fig.text(0.69, ly, f"{lab1}", fontsize=11.5, va="center", color=INK)
+    fig.text(0.69, ly, f"{lab1}", fontsize=11.5, va="center", color=INK, linespacing=1.1)
     fig.text(0.975, ly, f"{p:.0f}%", fontsize=11.5, va="center", ha="right", color=INK, fontweight="bold")
-    ly -= 0.04
+    ly -= 0.04 + 0.0105 * (nlines - 1)
 
 # ---- P(event) = f(predictors) + illustrative probability trace ----
 ax.text(0.05, 1.95, r"P(event onset) = $f$(predictors)", fontsize=15, va="center", color=INK)

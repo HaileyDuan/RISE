@@ -13,28 +13,27 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(HERE, "datarunningforproject", "deviance_results_n3072.csv")
 OUT_DIR = os.path.join(HERE, "figures_deviance")
 
+# The paper reports three outcomes only, in the order of Table 2 and the Figure 3/S3
+# captions (hypopnea top, obstructive apnea middle, central apnea bottom).
 OUTCOMES = [
-    ("apnea_hypopnea", "Apnea/hypopnea"),
-    ("apnea", "Apnea"),
     ("hypopnea", "Hypopnea"),
     ("obstructive_apnea", "Obstructive apnea"),
     ("central_apnea", "Central apnea"),
 ]
-PANEL_LETTERS = "abcde"
+PANEL_LETTERS = "abc"
 
 # Cumulative build: (column model spec, bar label)
+# No PLM step: limb movement was never a predictor (history_plm in the column names adds nothing).
 STEPS = [
     ("stage_5", "Baseline model: Sleep stages only"),
     ("stage_5+body_position", "+ Body position"),
     ("stage_5+body_position+time", "+ Time of night"),
-    ("stage_5+body_position+time+sleep_depth", "+ SO power"),
+    ("stage_5+body_position+time+sleep_depth", "+ Sleep depth (CAISR P(N3))"),
     ("stage_5+body_position+time+sleep_depth+heart_rate+hrv", "+ Heart rate & HRV"),
     ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2", "+ SpO2"),
     ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2+history_apnea", "+ Apnea history"),
     ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2+history_apnea+history_arousal",
      "+ Arousal history"),
-    ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2+history_apnea+history_arousal"
-     "+history_plm", "+ PLM history"),
     ("stage_5+body_position+time+sleep_depth+heart_rate+hrv+spo2+history_apnea+history_arousal"
      "+history_plm+history_spindle", "Full model: + spindle history"),
 ]
@@ -49,7 +48,7 @@ TERMS = [
     ("Supine", "Supine position"),
     ("RxSupine", "REM × supine"),
     ("TimeOfDayRadian", "Time of night"),
-    ("SleepDepth", "SO power"),
+    ("SleepDepth", "Sleep depth (CAISR P(N3))"),
     ("HeartRate", "Heart rate"),
     ("HRV_SDNN", "HRV (SDNN)"),
     ("SpO2", "SpO2"),
@@ -66,7 +65,7 @@ TERMS = [
 ]
 
 BAR_COLOR = "#4a7fd4"
-FULL_COLOR = "#1f3f8a"
+FULL_COLOR = BAR_COLOR  # same color as the other bars, as in the paper
 
 
 def col(outcome, spec, suffix):
@@ -97,7 +96,7 @@ def draw_panel(ax, labels, stats, highlight_last, letter, title, xlabel):
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=9.5)
     if highlight_last:
-        ax.get_yticklabels()[-1].set_fontweight("bold")
+        pass  # full-model label kept in regular weight, as in the paper
     xmin = min(0, np.nanmin(q1) * 1.1)
     ax.set_xlim(xmin, xmax * 1.18)
     ax.axvline(0, color="#999999", lw=0.8, zorder=1)
@@ -108,12 +107,16 @@ def draw_panel(ax, labels, stats, highlight_last, letter, title, xlabel):
 
 
 def make_figure(df, kind, path_stem):
-    nrows, ncols = 3, 2
+    ncols = 1
+    nrows = len(OUTCOMES)
     height = 3.8 if kind == "model" else 6.8
-    fig, axes = plt.subplots(nrows, ncols, figsize=(15, height * nrows))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(8, height * nrows), squeeze=False)
     for i, (outcome, name) in enumerate(OUTCOMES):
         ax = axes.flat[i]
-        n_full = df[col(outcome, FULL_SPEC, "model_dev_exp")].notna().sum()
+        # every panel uses only subjects with a full-model fit, so all steps share one
+        # subject set (matches Table 2 and the captions' n)
+        df_all = df
+        df = df_all[df_all[col(outcome, FULL_SPEC, "model_dev_exp")].notna()]
         if kind == "model":
             labels = [lab for _, lab in STEPS]
             stats = [summarize(df[col(outcome, spec, "model_dev_exp")]) for spec, _ in STEPS]
@@ -128,8 +131,10 @@ def make_figure(df, kind, path_stem):
             word = "Add-one" if kind == "add" else "Drop-one"
             xlabel = f"{word} share of full-model deviance explained (%), median [IQR]"
             highlight = False
-        draw_panel(ax, labels, stats, highlight, PANEL_LETTERS[i], f"{name} (n = {n_full:,})", xlabel)
-    axes.flat[-1].axis("off")
+        draw_panel(ax, labels, stats, highlight, PANEL_LETTERS[i], name, xlabel)
+        df = df_all
+    for ax in list(axes.flat)[len(OUTCOMES):]:
+        ax.axis("off")
     fig.tight_layout(h_pad=2.5, w_pad=3)
     for ext in ("png", "pdf"):
         fig.savefig(f"{path_stem}.{ext}", dpi=300, bbox_inches="tight")
